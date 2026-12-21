@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chính sách bảo mật &amp; Quyền riêng tư — Đi đâu nào</title>
+  <meta name="description" content="Chính sách bảo mật và quyền riêng tư của ứng dụng Đi đâu nào." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #fff8eb;
+      --radius: 14px;
+      --max: 860px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-dark); }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+    }
+    .brand small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    nav a:hover { background: var(--accent); color: var(--text); }
+    nav a.active { background: var(--accent); color: var(--text); font-weight: 600; }
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, var(--accent) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 32px); line-height: 1.25; }
+    .hero p { margin: 6px 0; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.35; }
+    h3 { margin: 18px 0 8px; font-size: 17px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 22px; padding: 0; }
+    li { margin: 5px 0; }
+    .muted { color: var(--muted); }
+    .todo {
+      background: #fef3c7;
+      border-bottom: 1px dashed #d97706;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .notice {
+      background: var(--accent);
+      border: 1px solid #f1dfbf;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; font-weight: 600; }
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .card { padding: 18px 16px; }
+      .hero { padding: 20px 16px; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      td { border-top: none; }
+      tr { border: 1px solid var(--border); margin-bottom: 10px; border-radius: 8px; overflow: hidden; }
+      td:first-child { border-top: 1px solid var(--border); font-weight: 600; background: #f9fafb; }
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: var(--accent); padding: 2px; flex: none; }
+    .hero-logo { display: block; width: 84px; height: 84px; object-fit: contain; border-radius: 20px; background: #ffffff; padding: 8px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12); }  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo Đi đâu nào" width="40" height="40" /><span>Đi đâu nào <small>Chính sách &amp; pháp lý</small></span></a>
+      <nav aria-label="Điều hướng">
+        <a class="active" href="index.html">Bảo mật &amp; Quyền riêng tư</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a href="delete-account.html">Xóa tài khoản &amp; dữ liệu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-logo" src="assets/logo.png" alt="Logo Đi đâu nào" width="84" height="84" />
+      <h1>Chính sách bảo mật &amp; Quyền riêng tư</h1>
+      <p>Áp dụng cho ứng dụng di động <strong>Đi đâu nào</strong>.</p>
+      <p><strong>Cập nhật lần cuối:</strong> 21/12/2026 &nbsp;·&nbsp; <strong>Hiệu lực từ:</strong> 21/12/2026</p>
+      <p>Chủ thể vận hành: Đỗ Minh Quyết &nbsp;·&nbsp; Liên hệ: <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a></p>
+    </section>
+
+    <section class="card">
+      <h2>1. Giới thiệu</h2>
+      <p>Chính sách này giải thích cách ứng dụng <strong>Đi đâu nào</strong> thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ dữ liệu cá nhân của bạn khi bạn sử dụng ứng dụng.</p>
+      <p>Ứng dụng giúp người dùng lập kế hoạch và quản lý chuyến đi: tạo chuyến đi, quản lý lịch trình/kế hoạch, danh sách mua sắm, hóa đơn và chia tiền, chốt công nợ cuối chuyến, trò chuyện nhóm, nhận thông báo đẩy và sử dụng các mẫu chuyến đi/gợi ý tiện ích.</p>
+      <p>Khi bạn sử dụng ứng dụng, bạn đồng ý với việc xử lý dữ liệu theo chính sách này. Nếu bạn không đồng ý, vui lòng không sử dụng ứng dụng.</p>
+
+      <h3>1.1. Ngôn ngữ hiển thị</h3>
+      <p>Toàn bộ giao diện người dùng, hệ thống điều hướng và các nút điều khiển trong ứng dụng đều hỗ trợ cả tiếng Việt lẫn tiếng Anh. Các mẫu chuyến đi/kế hoạch trên máy chủ của chúng tôi hiện được trình bày bằng tiếng Việt vì đối tượng người dùng mục tiêu chính của chúng tôi là tại Việt Nam. Nội dung do người dùng tạo (ví dụ tên chuyến đi, ghi chú, tin nhắn) được hiển thị theo ngôn ngữ mà người dùng nhập.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Dữ liệu chúng tôi thu thập</h2>
+
+      <h3>2.1. Thông tin tài khoản</h3>
+      <p>Ứng dụng đăng nhập bằng tài khoản Google thông qua Firebase Authentication. Khi đăng nhập, chúng tôi nhận và lưu:</p>
+      <ul>
+        <li>Định danh tài khoản Google (Google ID / Firebase UID)</li>
+        <li>Địa chỉ email</li>
+        <li>Tên hiển thị và ảnh đại diện (nếu tài khoản Google của bạn có)</li>
+        <li>Tên đăng nhập (username) được tạo tự động hoặc do bạn cập nhật trong ứng dụng</li>
+        <li>Thời gian tạo/cập nhật tài khoản</li>
+      </ul>
+
+      <h3>2.2. Nội dung do bạn tạo hoặc cung cấp</h3>
+      <p>Để cung cấp tính năng quản lý chuyến đi, chúng tôi lưu nội dung bạn nhập vào ứng dụng, bao gồm:</p>
+      <ul>
+        <li><strong>Chuyến đi:</strong> tên, địa điểm, ngày bắt đầu/kết thúc, mô tả, ảnh bìa, trạng thái chuyến đi.</li>
+        <li><strong>Thành viên &amp; lời mời:</strong> vai trò, trạng thái tham gia chuyến đi, thời điểm tham gia.</li>
+        <li><strong>Kế hoạch/lịch trình:</strong> tên, địa điểm, liên kết Google Maps, chi phí dự kiến, mô tả, nhãn, thời gian, loại kế hoạch, trạng thái.</li>
+        <li><strong>Danh sách mua sắm:</strong> tên món đồ, số lượng, đơn vị, giá ước tính/giá thực tế, ghi chú, người phụ trách, trạng thái.</li>
+        <li><strong>Hóa đơn &amp; chia tiền:</strong> số tiền, người trả tiền, người tạo hóa đơn, ghi chú, trạng thái hóa đơn, danh sách người được chia và số tiền từng phần.</li>
+        <li><strong>Chốt tiền cuối chuyến:</strong> số dư ròng, người chuyển/nhận tiền, số tiền, trạng thái xác nhận đã chuyển/đã nhận.</li>
+        <li><strong>Trò chuyện nhóm:</strong> nội dung tin nhắn văn bản, hình ảnh bạn gửi, thời gian gửi/chỉnh sửa, trạng thái đã đọc, tin nhắn hệ thống về hoạt động thành viên.</li>
+        <li><strong>Báo cáo sự cố:</strong> tiêu đề, nội dung mô tả và ảnh chụp màn hình bạn gửi qua chức năng báo cáo.</li>
+      </ul>
+
+      <h3>2.3. Hình ảnh và quyền truy cập thiết bị</h3>
+      <p>Ứng dụng chỉ truy cập các quyền thiết bị khi bạn cấp quyền và sử dụng tính năng tương ứng:</p>
+      <ul>
+        <li><strong>Camera và thư viện ảnh:</strong> để bạn chụp hoặc chọn ảnh gửi trong trò chuyện, đặt ảnh bìa chuyến đi/ảnh đại diện và gửi ảnh báo cáo sự cố.</li>
+        <li><strong>Microphone:</strong> khi bạn sử dụng chức năng ghi âm/quay video (nếu có) trong ứng dụng.</li>
+        <li><strong>Thông báo:</strong> để gửi thông báo đẩy (push notification) về lời mời chuyến đi, tin nhắn, kế hoạch, mua sắm và chốt tiền.</li>
+      </ul>
+      <p>Bạn có thể từ chối hoặc thu hồi quyền trong phần cài đặt của hệ điều hành; một số tính năng liên quan có thể không hoạt động khi thiếu quyền.</p>
+
+      <h3>2.4. Dữ liệu phiên đăng nhập và thiết bị</h3>
+      <ul>
+        <li>Refresh token và thời hạn phiên đăng nhập (access token hết hạn sau khoảng 1 giờ, refresh token sau khoảng 30 ngày).</li>
+        <li>Thông tin thiết bị (nếu bạn hoặc ứng dụng gửi kèm khi đăng nhập, ví dụ mô tả thiết bị).</li>
+        <li>Mã thiết bị Firebase Cloud Messaging (FCM token) dùng để gửi thông báo đẩy.</li>
+        <li>Thời điểm đăng nhập, thu hồi phiên.</li>
+      </ul>
+
+      <h3>2.5. Nhật ký máy chủ &amp; dữ liệu phân tích</h3>
+      <ul>
+        <li><strong>Nhật ký lỗi API:</strong> khi yêu cầu API thất bại, máy chủ có thể ghi lại thời gian, phương thức, đường dẫn API, mã lỗi, mã người dùng, địa chỉ IP và mô tả lỗi. Chúng tôi không ghi nội dung body của yêu cầu, mật khẩu, cookie hay token xác thực vào nhật ký lỗi.</li>
+        <li><strong>Firebase Analytics:</strong> ứng dụng có tích hợp Firebase Analytics để thu thập số liệu sử dụng và thông tin thiết bị/ứng dụng phục vụ cải thiện chất lượng sản phẩm (theo chính sách của Google/Firebase).</li>
+      </ul>
+
+      <h3>2.6. Những dữ liệu chúng tôi không chủ động thu thập</h3>
+      <ul>
+        <li>Chúng tôi không yêu cầu và không thu thập vị trí GPS hiện tại của bạn. Địa điểm chuyến đi/kế hoạch do bạn tự nhập hoặc là liên kết Google Maps bạn dán vào.</li>
+        <li>Chúng tôi không thu thập danh bạ, tin nhắn SMS, lịch sử cuộc gọi, dữ liệu sức khỏe.</li>
+        <li>Ứng dụng không sử dụng SDK quảng cáo của bên thứ ba và chúng tôi không bán dữ liệu cá nhân của bạn.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Mục đích sử dụng dữ liệu</h2>
+      <ul>
+        <li>Xác thực người dùng, tạo và quản lý tài khoản; duy trì phiên đăng nhập và làm mới token.</li>
+        <li>Cung cấp các tính năng quản lý chuyến đi, kế hoạch, mua sắm, hóa đơn, chia tiền, chốt tiền và trò chuyện nhóm.</li>
+        <li>Đồng bộ dữ liệu giữa các thiết bị và cập nhật thời gian thực cho các thành viên trong cùng chuyến đi.</li>
+        <li>Hiển thị thông tin thành viên cơ bản (username, tên hiển thị, ảnh đại diện) trong chuyến đi để phối hợp.</li>
+        <li>Gửi thông báo đẩy liên quan đến hoạt động trong chuyến đi và tài khoản của bạn.</li>
+        <li>Tiếp nhận và xử lý báo cáo sự cố, hỗ trợ người dùng.</li>
+        <li>Giám sát, ghi log lỗi, phòng chống lạm dụng, bảo đảm an toàn và bảo mật hệ thống.</li>
+        <li>Phân tích mức độ sử dụng để cải thiện ứng dụng.</li>
+        <li>Thực hiện nghĩa vụ theo quy định pháp luật khi có yêu cầu hợp pháp.</li>
+      </ul>
+      <p>Cơ sở xử lý dữ liệu bao gồm: thực hiện hợp đồng/cung cấp dịch vụ mà bạn yêu cầu, sự đồng ý của bạn (khi cấp quyền thiết bị hoặc sử dụng tính năng tùy chọn), lợi ích hợp pháp (bảo mật, phòng chống gian lận, cải thiện dịch vụ) và nghĩa vụ pháp lý theo pháp luật Việt Nam.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Chia sẻ dữ liệu</h2>
+
+      <h3>4.1. Giữa các thành viên trong chuyến đi</h3>
+      <p>Ứng dụng là công cụ cộng tác nhóm. Thành viên đang tham gia (joined) một chuyến đi có thể xem:</p>
+      <ul>
+        <li>Thông tin cơ bản của bạn: username, tên hiển thị, ảnh đại diện.</li>
+        <li>Nội dung chuyến đi: kế hoạch, danh sách mua sắm, hóa đơn/chia tiền, phiên chốt tiền, tin nhắn và hình ảnh trong trò chuyện nhóm.</li>
+        <li>Trạng thái tham gia, vai trò (chủ chuyến đi/quản trị viên/thành viên), trạng thái đã đọc tin nhắn.</li>
+      </ul>
+      <p>Người dùng được mời vào chuyến đi sẽ nhận được thông báo lời mời; họ chỉ xem được dữ liệu chuyến đi sau khi xác nhận tham gia. Chủ chuyến đi/quản trị viên có thể mời hoặc mời ra khỏi chuyến đi theo quy định của ứng dụng.</p>
+
+      <h3>4.2. Nhà cung cấp dịch vụ bên thứ ba</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Bên thứ ba</th>
+            <th>Mục đích</th>
+            <th>Dữ liệu liên quan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google / Firebase (Authentication, Google Sign-In, Cloud Messaging, Analytics)</td>
+            <td>Đăng nhập Google, xác thực, gửi thông báo đẩy, thống kê sử dụng</td>
+            <td>Thông tin tài khoản Google, ID token, FCM token, dữ liệu sử dụng/thiết bị theo chính sách Google</td>
+          </tr>
+          <tr>
+            <td>Supabase Storage</td>
+            <td>Lưu trữ và phân phối hình ảnh bạn tải lên</td>
+            <td>File ảnh và URL công khai của ảnh</td>
+          </tr>
+          <tr>
+            <td>Hạ tầng máy chủ backend và cơ sở dữ liệu PostgreSQL</td>
+            <td>Lưu trữ dữ liệu ứng dụng, xử lý API, đồng bộ và thông báo thời gian thực</td>
+            <td>Dữ liệu tài khoản, nội dung chuyến đi, phiên đăng nhập, log lỗi</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notice">
+        <strong>Lưu ý về ảnh công khai:</strong> Hình ảnh bạn tải lên được lưu trên Supabase Storage trong bucket công khai. Bất kỳ ai có đường dẫn (URL) của ảnh đều có thể truy cập ảnh đó. Vui lòng không tải lên hình ảnh chứa thông tin nhạy cảm như giấy tờ tùy thân, thông tin ngân hàng, mật khẩu hoặc bí mật cá nhân.
+      </div>
+
+      <h3>4.3. Các trường hợp khác</h3>
+      <ul>
+        <li>Theo yêu cầu của cơ quan nhà nước có thẩm quyền hoặc khi pháp luật yêu cầu.</li>
+        <li>Để bảo vệ quyền, tài sản, sự an toàn của chúng tôi, người dùng hoặc bên thứ ba; phát hiện và ngăn chặn gian lận, lạm dụng, vi phạm pháp luật.</li>
+        <li>Trong trường hợp sáp nhập, chuyển nhượng hoặc bán một phần/toàn bộ hoạt động (nếu có), dữ liệu có thể được chuyển giao với điều kiện bên nhận tiếp tục tuân thủ chính sách này.</li>
+      </ul>
+      <p>Chúng tôi không bán, cho thuê hoặc trao đổi dữ liệu cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích quảng cáo.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Lưu trữ trên thiết bị của bạn</h2>
+      <p>Ứng dụng lưu một phần dữ liệu ngay trên thiết bị để hoạt động nhanh và sử dụng khi mạng yếu/offline:</p>
+      <ul>
+        <li><strong>Cơ sở dữ liệu SQLite cục bộ:</strong> bộ nhớ đệm dữ liệu chuyến đi, kế hoạch, hóa đơn, tin nhắn, danh bạ người dùng liên quan để đồng bộ theo phiên bản.</li>
+        <li><strong>Secure Store / bộ nhớ cục bộ:</strong> token phiên đăng nhập, trạng thái đăng nhập và một số tùy chọn ứng dụng.</li>
+      </ul>
+      <p>Khi bạn đăng xuất, phiên đăng nhập trên máy chủ sẽ bị thu hồi và dữ liệu cục bộ liên quan sẽ được xóa theo cơ chế của ứng dụng. Khi bạn gỡ ứng dụng khỏi thiết bị, dữ liệu lưu cục bộ sẽ bị xóa theo hệ điều hành; dữ liệu trên máy chủ vẫn còn cho đến khi bạn xóa hoặc yêu cầu xóa.</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Lưu trữ và xóa dữ liệu</h2>
+      <ul>
+        <li>Dữ liệu tài khoản được lưu trong thời gian bạn sử dụng ứng dụng.</li>
+        <li>Dữ liệu chuyến đi, kế hoạch, hóa đơn, tin nhắn được lưu để phục vụ cộng tác nhóm và đồng bộ nhiều thiết bị.</li>
+        <li>Ứng dụng dùng cơ chế xóa mềm (đánh dấu <code>isDeleted</code>) cho nhiều loại dữ liệu để đồng bộ cache giữa các thiết bị; bản ghi xóa mềm có thể vẫn còn trong cơ sở dữ liệu trong một thời gian trước khi bị xóa hẳn.</li>
+        <li>Nhật ký lỗi API được lưu trong thời gian cần thiết cho vận hành, bảo mật và khắc phục sự cố.</li>
+        <li>Khi bạn yêu cầu xóa tài khoản/dữ liệu, chúng tôi sẽ xác minh danh tính và xử lý trong thời hạn pháp luật cho phép (thông thường trong vòng 30 ngày kể từ khi xác minh yêu cầu). Một số dữ liệu có thể được giữ lại nếu pháp luật yêu cầu hoặc để giải quyết tranh chấp, phòng chống gian lận; khi đó dữ liệu sẽ được hạn chế xử lý và xóa khi hết thời hạn.</li>
+      </ul>
+      <div class="notice">
+        <strong>Xóa tài khoản trong ứng dụng:</strong> Bạn có thể xóa tài khoản trực tiếp trong ứng dụng. Ngoài ra, bạn có thể gửi yêu cầu xóa tài khoản và dữ liệu qua email theo hướng dẫn tại <a href="delete-account.html">trang Xóa tài khoản &amp; dữ liệu</a>. Sau khi xác minh, chúng tôi sẽ xử lý yêu cầu theo thời hạn pháp luật cho phép.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. Bảo mật dữ liệu</h2>
+      <p>Chúng tôi áp dụng các biện pháp kỹ thuật và tổ chức hợp lý để bảo vệ dữ liệu, bao gồm:</p>
+      <ul>
+        <li>Truyền dữ liệu qua kết nối mã hóa HTTPS/TLS.</li>
+        <li>Xác thực bằng token JWT, access token ngắn hạn và refresh token có thể thu hồi; phiên đăng nhập được quản lý theo thiết bị.</li>
+        <li>Phân quyền truy cập dữ liệu chuyến đi: chỉ thành viên đang tham gia mới được thao tác dữ liệu của chuyến đi đó.</li>
+        <li>Lưu token trên thiết bị trong kho bảo mật (Secure Store) khi hệ điều hành hỗ trợ.</li>
+        <li>Không ghi nội dung yêu cầu, token hoặc mật khẩu vào nhật ký lỗi API.</li>
+      </ul>
+      <p>Tuy nhiên, không có phương thức truyền tải hoặc lưu trữ điện tử nào an toàn tuyệt đối 100%. Trong trường hợp xảy ra sự cố vi phạm dữ liệu cá nhân, chúng tôi sẽ thông báo cho bạn và cơ quan có thẩm quyền theo quy định pháp luật.</p>
+    </section>
+
+    <section class="card">
+      <h2>8. Quyền của bạn đối với dữ liệu cá nhân</h2>
+      <p>Tùy theo quy định pháp luật áp dụng, bạn có quyền:</p>
+      <ul>
+        <li><strong>Xem và sao chép dữ liệu:</strong> yêu cầu xác nhận và cung cấp bản sao dữ liệu cá nhân của bạn.</li>
+        <li><strong>Chỉnh sửa:</strong> cập nhật tên hiển thị, username, ảnh đại diện trong phần hồ sơ; chỉnh sửa hoặc xóa nội dung chuyến đi, kế hoạch, hóa đơn, tin nhắn theo quyền của tài khoản.</li>
+        <li><strong>Xóa:</strong> xóa nội dung do bạn tạo hoặc yêu cầu xóa tài khoản và dữ liệu cá nhân.</li>
+        <li><strong>Rút lại sự đồng ý:</strong> thu hồi quyền camera, ảnh, micro, thông báo trong cài đặt thiết bị hoặc đăng xuất khỏi ứng dụng.</li>
+        <li><strong>Hạn chế hoặc phản đối xử lý:</strong> yêu cầu hạn chế/phản đối một số hoạt động xử lý dữ liệu trong phạm vi pháp luật cho phép.</li>
+        <li><strong>Khiếu nại:</strong> khiếu nại tới cơ quan có thẩm quyền về bảo vệ dữ liệu cá nhân nếu cho rằng quyền của bạn bị xâm phạm.</li>
+      </ul>
+      <p>Để thực hiện các quyền trên, vui lòng gửi yêu cầu tới <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a>. Chúng tôi có thể cần xác minh danh tính trước khi xử lý để bảo vệ tài khoản của bạn.</p>
+    </section>
+
+    <section class="card">
+      <h2>9. Trẻ em</h2>
+      <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi và chúng tôi không cố ý thu thập dữ liệu cá nhân của trẻ em dưới 13 tuổi. Nếu bạn là cha/mẹ hoặc người giám hộ phát hiện trẻ em dưới 13 tuổi đã cung cấp dữ liệu cho ứng dụng, vui lòng liên hệ với chúng tôi để xóa.</p>
+    </section>
+
+    <section class="card">
+      <h2>10. Chuyển dữ liệu ra nước ngoài</h2>
+      <p>Một số nhà cung cấp dịch vụ (như Google/Firebase và Supabase) có thể lưu trữ hoặc xử lý dữ liệu trên máy chủ đặt ngoài Việt Nam. Khi đó, chúng tôi sẽ áp dụng các biện pháp bảo vệ phù hợp theo quy định pháp luật về chuyển dữ liệu cá nhân xuyên biên giới và yêu cầu nhà cung cấp bảo mật dữ liệu theo hợp đồng/chính sách của họ.</p>
+    </section>
+
+    <section class="card">
+      <h2>11. Liên kết đến dịch vụ bên thứ ba</h2>
+      <p>Ứng dụng có thể chứa liên kết Google Maps do người dùng nhập hoặc các tiện ích, hướng dẫn bên ngoài. Khi bạn nhấp vào liên kết đó, bạn sẽ rời ứng dụng và chịu sự điều chỉnh của chính sách bảo mật của bên thứ ba. Chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung hoặc chính sách của các dịch vụ đó.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách bảo mật của Google</a></li>
+        <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security</a></li>
+        <li><a href="https://supabase.com/privacy" target="_blank" rel="noopener">Chính sách bảo mật của Supabase</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>12. Thay đổi chính sách</h2>
+      <p>Chúng tôi có thể cập nhật chính sách này khi tính năng hoặc quy định pháp luật thay đổi. Bản cập nhật sẽ được đăng tại trang này kèm ngày cập nhật mới. Nếu thay đổi trọng yếu ảnh hưởng đến quyền của bạn, chúng tôi sẽ thông báo thêm trong ứng dụng hoặc bằng phương thức hợp lý khác. Việc bạn tiếp tục sử dụng ứng dụng sau khi chính sách được cập nhật đồng nghĩa với việc bạn chấp nhận chính sách mới.</p>
+    </section>
+
+    <section class="card">
+      <h2>13. Liên hệ</h2>
+      <p>Nếu bạn có câu hỏi, yêu cầu hoặc khiếu nại liên quan đến chính sách bảo mật và quyền riêng tư, vui lòng liên hệ:</p>
+      <ul>
+        <li><strong>Chủ thể vận hành:</strong> Đỗ Minh Quyết</li>
+        <li><strong>Email:</strong> <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a></li>
+      </ul>
+      <p>Chúng tôi sẽ phản hồi yêu cầu của bạn trong thời hạn hợp lý và theo quy định pháp luật.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Đi đâu nào. <a href="terms.html">Điều khoản sử dụng</a> · <a href="delete-account.html">Xóa tài khoản &amp; dữ liệu</a></p>
+    <p class="muted">Trang này là tài liệu tĩnh, có thể lưu trữ và chia sẻ công khai.</p>
+  </footer>
+</body>
+</html>

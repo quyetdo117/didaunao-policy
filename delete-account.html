@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xóa tài khoản &amp; dữ liệu — Đi đâu nào</title>
+  <meta name="description" content="Hướng dẫn yêu cầu xóa tài khoản và dữ liệu cá nhân trong ứng dụng Đi đâu nào." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #fff8eb;
+      --radius: 14px;
+      --max: 860px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-dark); }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .topbar-inner { max-width: var(--max); margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 17px; }
+    .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; font-size: 14px; }
+    nav a:hover { background: var(--accent); color: var(--text); }
+    nav a.active { background: var(--accent); color: var(--text); font-weight: 600; }
+    main { max-width: var(--max); margin: 0 auto; padding: 32px 20px 64px; }
+    .hero { background: linear-gradient(135deg, #eff6ff 0%, var(--accent) 100%); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 26px; margin-bottom: 24px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 32px); line-height: 1.25; }
+    .hero p { margin: 6px 0; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 18px; }
+    h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.35; }
+    h3 { margin: 18px 0 8px; font-size: 17px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 22px; padding: 0; }
+    li { margin: 5px 0; }
+    .muted { color: var(--muted); }
+    .todo { background: #fef3c7; border-bottom: 1px dashed #d97706; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+    .notice { background: var(--accent); border: 1px solid #f1dfbf; border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+    .steps { counter-reset: step; list-style: none; margin-left: 0; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 40px;
+      margin: 14px 0;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      background: #f3f4f6;
+      border-radius: 6px;
+    }
+    code { padding: 1px 5px; }
+    pre { padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+    footer { max-width: var(--max); margin: 0 auto; padding: 24px 20px 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+    @media (max-width: 640px) { .card { padding: 18px 16px; } .hero { padding: 20px 16px; } }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: var(--accent); padding: 2px; flex: none; }
+    .hero-logo { display: block; width: 84px; height: 84px; object-fit: contain; border-radius: 20px; background: #ffffff; padding: 8px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12); }  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo Đi đâu nào" width="40" height="40" /><span>Đi đâu nào <small>Chính sách &amp; pháp lý</small></span></a>
+      <nav aria-label="Điều hướng">
+        <a href="index.html">Bảo mật &amp; Quyền riêng tư</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a class="active" href="delete-account.html">Xóa tài khoản &amp; dữ liệu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-logo" src="assets/logo.png" alt="Logo Đi đâu nào" width="84" height="84" />
+      <h1>Xóa tài khoản &amp; dữ liệu</h1>
+      <p>Hướng dẫn yêu cầu xóa tài khoản và dữ liệu cá nhân của bạn khỏi ứng dụng <strong>Đi đâu nào</strong>.</p>
+      <p><strong>Cập nhật lần cuối:</strong> 21/12/2026</p>
+    </section>
+
+    <section class="card">
+      <h2>Cách xóa tài khoản</h2>
+      <p>Bạn có thể xóa tài khoản theo một trong hai cách sau:</p>
+
+      <h3>Cách 1: Xóa trực tiếp trong ứng dụng</h3>
+      <p>Mở ứng dụng, vào phần quản lý tài khoản/hồ sơ và chọn xóa tài khoản, sau đó làm theo hướng dẫn trên màn hình. Sau khi xác nhận, tài khoản và dữ liệu cá nhân của bạn sẽ được xử lý theo <a href="index.html">Chính sách bảo mật &amp; Quyền riêng tư</a>.</p>
+
+      <h3>Cách 2: Gửi yêu cầu qua email</h3>
+      <p>Bạn cũng có thể gửi yêu cầu xóa tài khoản qua email:</p>
+      <ol class="steps">
+        <li>
+          Gửi email tới <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a> với tiêu đề:
+          <pre>Yêu cầu xóa tài khoản Đi đâu nào</pre>
+        </li>
+        <li>
+          Trong email, cung cấp <strong>địa chỉ email Google bạn dùng để đăng nhập</strong> và <strong>username</strong> (nếu nhớ) để chúng tôi xác định đúng tài khoản.
+        </li>
+        <li>
+          Chúng tôi có thể yêu cầu xác minh thêm để tránh xóa nhầm tài khoản của người khác. Vui lòng trả lời trong thời gian sớm nhất.
+        </li>
+        <li>
+          Sau khi xác minh thành công, chúng tôi sẽ xử lý yêu cầu trong thời hạn pháp luật cho phép (thông thường trong vòng 30 ngày) và gửi email xác nhận khi hoàn tất.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Dữ liệu sẽ bị xóa</h2>
+      <ul>
+        <li>Thông tin tài khoản: Google ID/Firebase UID, email đã liên kết, username, tên hiển thị, ảnh đại diện.</li>
+        <li>Các phiên đăng nhập, refresh token và mã thiết bị FCM gắn với tài khoản.</li>
+        <li>Thông báo, báo cáo sự cố do bạn gửi và dữ liệu cá nhân gắn trực tiếp với tài khoản.</li>
+        <li>Các bản ghi thành viên chuyến đi và dữ liệu riêng tư khác thuộc quyền sở hữu của bạn trong phạm vi có thể xóa.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Dữ liệu có thể được giữ lại</h2>
+      <div class="notice">
+        <strong>Lưu ý về dữ liệu chuyến đi chung:</strong> Khi bạn tham gia chuyến đi với người khác, một số nội dung chung (ví dụ chuyến đi, kế hoạch, hóa đơn, tin nhắn nhóm) có thể vẫn cần thiết cho các thành viên còn lại. Chúng tôi có thể giữ lại các nội dung chung này nhưng sẽ ẩn danh hóa thông tin cá nhân của bạn hoặc gỡ liên kết với tài khoản bị xóa, trừ khi pháp luật yêu cầu khác.
+      </div>
+      <ul>
+        <li><strong>Ảnh đã tải lên:</strong> chúng tôi sẽ cố gắng xóa ảnh của bạn khỏi kho lưu trữ nếu có thể. Tuy nhiên, ảnh đã được người khác tải xuống hoặc sao chép khỏi liên kết công khai thì chúng tôi không thể thu hồi.</li>
+        <li><strong>Dữ liệu lưu trữ tạm/backup:</strong> có thể còn tồn tại trong bản sao lưu trong thời gian cần thiết cho vận hành, bảo mật và pháp luật, sau đó sẽ bị xóa theo chu kỳ.</li>
+        <li><strong>Dữ liệu pháp lý:</strong> một số bản ghi có thể được giữ lại để tuân thủ nghĩa vụ pháp luật, giải quyết tranh chấp hoặc phòng chống gian lận; khi đó dữ liệu sẽ được hạn chế xử lý.</li>
+        <li><strong>Nhật ký máy chủ:</strong> log lỗi API có thể chứa mã người dùng/địa chỉ IP trong thời gian lưu log và sẽ được xóa theo chính sách lưu trữ.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Xóa dữ liệu nhưng giữ tài khoản</h2>
+      <p>Bạn có thể chủ động xóa từng nội dung ngay trong ứng dụng (ví dụ: xóa chuyến đi nếu bạn là chủ chuyến đi, xóa kế hoạch, hóa đơn, mục mua sắm, tin nhắn do bạn gửi, hoặc chỉnh sửa hồ sơ). Nếu cần xóa dữ liệu cụ thể mà ứng dụng chưa hỗ trợ trực tiếp, vui lòng gửi yêu cầu tới <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a>.</p>
+      <p>Lưu ý: nhiều thao tác xóa trong ứng dụng là xóa mềm (đánh dấu đã xóa để đồng bộ giữa các thiết bị). Dữ liệu sẽ được ẩn khỏi giao diện và có thể được xóa hẳn theo quy trình vận hành.</p>
+    </section>
+
+    <section class="card">
+      <h2>Đăng xuất và thu hồi quyền</h2>
+      <ul>
+        <li>Đăng xuất khỏi ứng dụng sẽ thu hồi phiên đăng nhập tương ứng trên máy chủ và xóa dữ liệu cục bộ theo cơ chế ứng dụng.</li>
+        <li>Bạn có thể thu hồi quyền camera, thư viện ảnh, micro, thông báo trong phần cài đặt của iOS/Android bất kỳ lúc nào.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Liên hệ</h2>
+      <ul>
+        <li><strong>Chủ thể vận hành:</strong> Đỗ Minh Quyết</li>
+        <li><strong>Email:</strong> <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a></li>
+      </ul>
+      <p>Xem thêm <a href="index.html">Chính sách bảo mật &amp; Quyền riêng tư</a> và <a href="terms.html">Điều khoản sử dụng</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Đi đâu nào. <a href="index.html">Chính sách bảo mật &amp; Quyền riêng tư</a> · <a href="terms.html">Điều khoản sử dụng</a></p>
+  </footer>
+</body>
+</html>
